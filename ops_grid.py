@@ -76,7 +76,7 @@ pd.options.display.width = 0
 warnings.simplefilter(action='ignore', category=UserWarning)
 
 # Current script version - used by the update checker to detect new deployments
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 # Toggle the GitHub update checker. When enabled, a newer VERSION found on the repo
 # will be deployed to each module destination configured in UPDATE_DEPLOY_CONFIGS.
@@ -193,7 +193,7 @@ TOOLSET_CONFIG = {
         "lot_hist_filter": {
             "NSTwa": True,
             "NSTwn": True,
-            "KSTwa": False,
+            "KSTwa": True,
             "NSTsc": False
         },
         "prod_paths": {
