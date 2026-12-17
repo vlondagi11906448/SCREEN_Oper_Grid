@@ -56,3 +56,4 @@ db.sqlite3-journal
 # Project Specific Files
 Script_Output/
 Debugging/
+PyUber/

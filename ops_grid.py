@@ -76,7 +76,7 @@ pd.options.display.width = 0
 warnings.simplefilter(action='ignore', category=UserWarning)
 
 # Current script version - used by the update checker to detect new deployments
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 
 # Toggle the GitHub update checker. When enabled, a newer VERSION found on the repo
 # will be deployed to each module destination configured in UPDATE_DEPLOY_CONFIGS.
@@ -124,7 +124,7 @@ else:
     if len(sys.argv) > 1:
         module_selection = sys.argv[1]
     else:
-        module_selection = "KNST"
+        module_selection = "BUR"
 
 TOOLSET_SELECTION = ["BUR", "KNST", "XST", "XRT", "HOT"]
 
@@ -820,7 +820,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         AND      ({newline}{' OR '.join(conditions)})
         """
         df = pd.read_sql(sql8, conn)
-        df.drop_duplicates(ignore_index=True, inplace=True)
+        df = df.drop_duplicates(ignore_index=True)
         dbg.log_df(df=df, df_name="DF8_From_Query")
     elif db_num == 9:
         conditions = [f"am5.am_ldr_modelname LIKE '{value}'" for value in am_model_map.values()]
@@ -2075,8 +2075,8 @@ def main():
         # out_df['Route'] = route_list
         out_df.insert(0, 'Paths Open', pd.Series(paths_open_list, index=[str(op) for op in ops_list]))
         out_df.insert(0, 'Operation', out_df.index)
-        out_df.sort_values(['Paths Open', 'Operation'], inplace=True)
-        out_df.reset_index(drop=True, inplace=True)
+        out_df = out_df.sort_values(['Paths Open', 'Operation'])
+        out_df = out_df.reset_index(drop=True)
         out_df = out_df.drop(columns=toolset.tool_exclusions, errors='ignore')
 
         return out_df
@@ -2103,9 +2103,9 @@ def main():
         if "Operation" not in old_grid.columns:
             unnamed_cols = [col for col in old_grid.columns if str(col).lower().startswith('unnamed:')]
             if len(unnamed_cols) != 0:
-                old_grid.rename(columns={unnamed_cols[0]: 'Operation'}, inplace=True)
+                old_grid = old_grid.rename(columns={unnamed_cols[0]: 'Operation'})
             elif len(old_grid.columns) != 0:
-                old_grid.rename(columns={old_grid.columns[0]: 'Operation'}, inplace=True)
+                old_grid = old_grid.rename(columns={old_grid.columns[0]: 'Operation'})
 
         # remove serialized index artifacts from both frames
         grid = grid.loc[:, ~grid.columns.astype(str).str.lower().str.startswith('unnamed:')]
@@ -2133,7 +2133,7 @@ def main():
         diff_df.columns = pd.MultiIndex.from_tuples(diff_df.columns.str.split('_').map(tuple)) \
             .swaplevel()
         diff_df = diff_df['new'].compare(diff_df['old'])
-        diff_df.rename(columns={'self': 'New', 'other': 'Old'}, level=-1, inplace=True)
+        diff_df = diff_df.rename(columns={'self': 'New', 'other': 'Old'}, level=-1)
         if diff_df.shape[0] == 0:
             dummy_df = pd.DataFrame(columns=["Operation"])
             dummy_df_path = output_dir / f'{ceid}_diffs'
@@ -2154,7 +2154,7 @@ def main():
             if "Paths" in col:
                 diff_df[col] = diff_df[col].fillna(0).astype({col: "int32"})
             if "Recipe" in col or "CC Used" in col or "Paths" in col:
-                diff_df.drop(col, inplace=True, axis=1)
+                diff_df = diff_df.drop(col, axis=1)
 
         diff_df.to_csv(diffspath, sep='\t')
         return [removed_cols, added_cols, removed_ops, added_ops]
@@ -2212,7 +2212,7 @@ def main():
         ops_grid_val["Operation"] = ops_grid_val["Operation"].astype(str).str.strip()
         ops_grid_val = ops_grid_val.merge(process_node_df, how="left", left_on="Operation",
                                 right_on="OPERATION")
-        ops_grid_val.drop(["OPERATION"], axis=1, inplace=True)
+        ops_grid_val = ops_grid_val.drop(["OPERATION"], axis=1)
         ops_grid_val["PROCESS_NODE"] = ops_grid_val["PROCESS_NODE"].fillna("")
         ops_grid_val = ops_grid_val.loc[:, ~ops_grid_val.columns.duplicated()].copy()
 
