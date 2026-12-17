@@ -76,7 +76,7 @@ pd.options.display.width = 0
 warnings.simplefilter(action='ignore', category=UserWarning)
 
 # Current script version - used by the update checker to detect new deployments
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 
 # Toggle the GitHub update checker. When enabled, a newer VERSION found on the repo
 # will be deployed to each module destination configured in UPDATE_DEPLOY_CONFIGS.
@@ -579,7 +579,9 @@ def query_db(db_num: int) -> pd.DataFrame:
     Returns:
         pd.DataFrame: Pandas DataFrame storing database information
     """
+
     conn = PyUber.connect('F32_PROD_XEUS')
+    newline = "\n"
     if db_num == 1:
         conditions = [f"am8.modelname LIKE '{value}'" for value in am_model_map.values()]
         sql1 = f"""
@@ -596,7 +598,7 @@ def query_db(db_num: int) -> pd.DataFrame:
             F_AM_Entry am8
             WHERE
                         am8.intro_type = 'Production'
-            AND ({'\n OR '.join(conditions)})
+            AND ({newline}{' OR '.join(conditions)})
         """
         df = pd.read_sql(sql1, conn)
         dbg.log_df(df=df, df_name="DF1_From_Query")
@@ -635,7 +637,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         FROM 
         F_AM_F3 am5
         WHERE
-        ({'\n OR '.join(conditions)})
+        ({newline}{' OR '.join(conditions)})
         AND      am5.ct_file != '*'
         )
         ORDER BY
@@ -691,7 +693,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         FROM 
         F_AM_ToolFilter am7
         WHERE
-        ({'\n OR '.join(conditions)})
+        ({newline}{' OR '.join(conditions)})
         ORDER BY
                 3 Asc
         """
@@ -713,9 +715,9 @@ def query_db(db_num: int) -> pd.DataFrame:
         LEFT JOIN F_ENTITYATTRIBUTE ea ON ea.entity = e.entity AND ea.history_deleted_flag='N'
         WHERE
                     e.entity_deleted_flag = 'N' 
-        AND      ({'\n OR '.join(attributes)})
+        AND      ({newline}{' OR '.join(attributes)})
         AND      e.configured_processes Like '%' 
-        AND      ({'\n OR '.join(conditions)})
+        AND      ({newline}{' OR '.join(conditions)})
         """
         df = pd.read_sql(sql5, conn)
         df = df.pivot(index='ENTITY', columns='ATTRIBUTE_NAME', values='ATTRIBUTE_VALUE')
@@ -771,7 +773,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         WHERE
                     e.entity_deleted_flag = 'N' 
         AND      e.configured_processes Like '%' 
-        AND      ({'\n OR '.join(conditions)})
+        AND      ({newline}{' OR '.join(conditions)})
         AND      e.entity Not Like '%LP%' 
         AND      e.entity Not Like '%WPO%' 
         AND      e.functional_area Like '%Wet%'
@@ -792,7 +794,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         FROM 
         F_EntityOper eo
         LEFT JOIN F_Entity e ON e.entity = eo.entity AND e.entity_deleted_flag = 'N'
-        WHERE    ({'\n OR '.join(conditions)})
+        WHERE    ({newline}{' OR '.join(conditions)})
         AND      eo.latest_flag = 'Y' 
         AND      eo.entity Not Like '%LP%' 
         AND      eo.entity Not Like '%MPC%'
@@ -815,7 +817,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         INNER JOIN F_Operation O ON o.operation=lrc.operation AND o.facility = lrc.facility AND o.latest_version = 'Y'
         WHERE
                     lrc.out_date >= TRUNC(SYSDATE) - 28 
-        AND      ({'\n OR '.join(conditions)})
+        AND      ({newline}{' OR '.join(conditions)})
         """
         df = pd.read_sql(sql8, conn)
         df.drop_duplicates(ignore_index=True, inplace=True)
@@ -850,7 +852,7 @@ def query_db(db_num: int) -> pd.DataFrame:
         FROM 
         F_AM_F3 am5
         WHERE
-        ({'\n OR '.join(conditions)})
+        ({newline}{' OR '.join(conditions)})
         AND      am5.ct_file != '*' 
         )
         ORDER BY
