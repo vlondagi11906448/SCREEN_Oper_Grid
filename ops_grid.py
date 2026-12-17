@@ -76,7 +76,7 @@ pd.options.display.width = 0
 warnings.simplefilter(action='ignore', category=UserWarning)
 
 # Current script version - used by the update checker to detect new deployments
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 
 # Toggle the GitHub update checker. When enabled, a newer VERSION found on the repo
 # will be deployed to each module destination configured in UPDATE_DEPLOY_CONFIGS.
@@ -1624,7 +1624,7 @@ def write_html_output(link_dict, custom_css, searchable=True, **kwargs):
           <div class="container-fluid">
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                {"\n".join(nav_links)}
+                {chr(10).join(nav_links)}
                 <li class="nav-item">
                   <a class="navbar-brand" href="{oper_grid_diffs_link}">Oper Grid Changes</a>
                 </li>
@@ -1711,7 +1711,7 @@ def write_email_html_output(link_dict, custom_css, **kwargs):
         <div class="body-div">
             {body_text}
         </div>
-        {"\n".join(table_divs)}
+        {chr(10).join(table_divs)}
         <script src="{bootstrap_js}"></script>
         </body>
         <footer>
@@ -1792,7 +1792,7 @@ def write_diffs_html_output(link_dict, custom_css, searchable=True, **kwargs):
           <div class="container-fluid">
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                {"\n".join(nav_links)}
+                {chr(10).join(nav_links)}
                 <li class="nav-item">
                   <a class="navbar-brand" href="{oper_grid_diffs_link}">Oper Grid Changes</a>
                 </li>
@@ -1808,7 +1808,7 @@ def write_diffs_html_output(link_dict, custom_css, searchable=True, **kwargs):
         <div class="body-div">
             {body_text}
         </div>
-        {"\n".join(table_divs)}
+        {chr(10).join(table_divs)}
         <script src="{bootstrap_js}"></script>
         <script src="{jquery}"></script>
         <script src="{datatables_plugin}"></script>
@@ -1895,7 +1895,7 @@ def write_lines_down_html_output(link_dict, custom_css, searchable=True, **kwarg
           <div class="container-fluid">
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
               <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                {"\n".join(nav_links)}
+                {chr(10).join(nav_links)}
                 <li class="nav-item">
                   <a class="navbar-brand" href="{oper_grid_diffs_link}">Oper Grid Changes</a>
                 </li>
@@ -1911,7 +1911,7 @@ def write_lines_down_html_output(link_dict, custom_css, searchable=True, **kwarg
         <div class="body-div">
             {body_text}
         </div>
-        {"\n".join(table_divs)}
+        {chr(10).join(table_divs)}
         <script src="{bootstrap_js}"></script>
         <script src="{jquery}"></script>
         <script src="{datatables_plugin}"></script>
