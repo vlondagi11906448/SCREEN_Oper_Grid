@@ -76,7 +76,7 @@ pd.options.display.width = 0
 warnings.simplefilter(action='ignore', category=UserWarning)
 
 # Current script version - used by the update checker to detect new deployments
-VERSION = "1.0.6"
+VERSION = "1.0.7"
 
 # Toggle the GitHub update checker. When enabled, a newer VERSION found on the repo
 # will be deployed to each module destination configured in UPDATE_DEPLOY_CONFIGS.
@@ -109,7 +109,6 @@ UPDATE_DEPLOY_CONFIGS = {
 # RUN_MODE = DEBUG or PROD
 # additional debugging logs
 RUN_MODE = "PROD"
-# RUN_MODE = "DEBUG"
 
 # Toggle batch execution across multiple toolsets
 RUN_BATCH = False
@@ -391,8 +390,8 @@ class DebuggingLogger:
                 except Exception as e:
                     print(f"Unable to Create Directory - {e}")
 
-
-dbg = DebuggingLogger(run_mode=RUN_MODE)
+if RUN_MODE == "DEBUG":
+    dbg = DebuggingLogger(run_mode=RUN_MODE)
 
 
 def initialize_module(module_name: str):
