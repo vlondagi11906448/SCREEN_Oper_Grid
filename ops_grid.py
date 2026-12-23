@@ -76,7 +76,7 @@ pd.options.display.width = 0
 warnings.simplefilter(action='ignore', category=UserWarning)
 
 # Current script version - used by the update checker to detect new deployments
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 
 # Toggle the GitHub update checker. When enabled, a newer VERSION found on the repo
 # will be deployed to each module destination configured in UPDATE_DEPLOY_CONFIGS.
@@ -600,7 +600,10 @@ def query_db(db_num: int) -> pd.DataFrame:
             AND ({newline}{' OR '.join(conditions)})
         """
         df = pd.read_sql(sql1, conn)
-        dbg.log_df(df=df, df_name="DF1_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF1_From_Query")
+        except NameError:
+            pass
     elif db_num == 2:
         conditions = [f"am5.am_ldr_modelname LIKE '{value}'" for value in am_model_map.values()]
         sql2 = f"""
@@ -645,7 +648,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         df = pd.read_sql(sql2, conn)
         df = df.loc[df['OBJECTNAME'] == 'F3_SETUP']
         df["PROCESS_NODE"] = df["PROCESS_NODE"].astype(str)
-        dbg.log_df(df=df, df_name="DF2_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF2_From_Query")
+        except NameError:
+            pass
     elif db_num == 3:
         sql3 = """
             SELECT 
@@ -675,7 +681,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         """
         df = pd.read_sql(sql3, conn)
         df = df.pivot(index='ROW_NUMBER', columns='COLUMN_NAME', values='COLUMN_DATA')
-        dbg.log_df(df=df, df_name="DF3_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF3_From_Query")
+        except NameError:
+            pass
     elif db_num == 4:
         conditions = [f"am7.am_ldr_modelname LIKE '{value}'" for value in am_model_map.values()]
         sql4 = f"""
@@ -697,7 +706,10 @@ def query_db(db_num: int) -> pd.DataFrame:
                 3 Asc
         """
         df = pd.read_sql(sql4, conn)
-        dbg.log_df(df=df, df_name="DF4_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF4_From_Query")
+        except NameError:
+            pass
     elif db_num == 5:
         conditions = [f"e.entity LIKE '{value}___'" for value in entity_prefixes]
         attributes = [f"ea.attribute_name LIKE '{value}%'" for value in toolset.attributes]
@@ -720,7 +732,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         """
         df = pd.read_sql(sql5, conn)
         df = df.pivot(index='ENTITY', columns='ATTRIBUTE_NAME', values='ATTRIBUTE_VALUE')
-        dbg.log_df(df=df, df_name="DF5_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF5_From_Query")
+        except NameError:
+            pass
     elif db_num == 6:
         conditions = [f"e.entity LIKE '{value}%'" for value in entity_prefixes]
         sql6 = f"""
@@ -779,7 +794,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         )
         """
         df = pd.read_sql(sql6, conn)
-        dbg.log_df(df=df, df_name="DF6_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF6_From_Query")
+        except NameError:
+            pass
     elif db_num == 7:
         conditions = [f"eo.entity LIKE '{value}%'" for value in entity_prefixes]
         sql7 = f"""
@@ -800,7 +818,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         AND      eo.entity Not Like '%SPIN%'
         """
         df = pd.read_sql(sql7, conn)
-        dbg.log_df(df=df, df_name="DF7_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF7_From_Query")
+        except NameError:
+            pass
     elif db_num == 8:
         conditions = [f"o.module LIKE '%{value}%'" for value in entity_prefixes]
         sql8 = f"""
@@ -820,7 +841,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         """
         df = pd.read_sql(sql8, conn)
         df = df.drop_duplicates(ignore_index=True)
-        dbg.log_df(df=df, df_name="DF8_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF8_From_Query")
+        except NameError:
+            pass
     elif db_num == 9:
         conditions = [f"am5.am_ldr_modelname LIKE '{value}'" for value in am_model_map.values()]
         sql9 = f"""
@@ -859,7 +883,10 @@ def query_db(db_num: int) -> pd.DataFrame:
         """
         df = pd.read_sql(sql9, conn)
         df = df.loc[df['OBJECTNAME'] == 'CT_CABINET', ['PROCESS', 'MODELNAME', 'OBJECTNAME', 'CT_FILE', 'CAB_LIST']]
-        dbg.log_df(df=df, df_name="DF9_From_Query")
+        try:
+            dbg.log_df(df=df, df_name="DF9_From_Query")
+        except NameError:
+            pass
     else:
         raise NotImplementedError('This database number is not configured!')
     return df
